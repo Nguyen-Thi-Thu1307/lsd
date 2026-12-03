@@ -107,7 +107,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       <section className="rounded-xl border border-stone-200 border-t-4 border-t-red-800 bg-white p-6 shadow-xs dark:border-stone-800 dark:border-t-red-700 dark:bg-stone-900 sm:p-7">
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-            <span>Học phần LLNL1107 • Đại học Kinh tế Quốc dân (NEU)</span>
+            <span>Đại học Kinh tế Quốc dân (NEU) • Lịch sử Đảng CSVN</span>
             <span className="text-red-800 dark:text-red-400">
               {questions.length} câu hỏi
               {customCount > 0 ? ` (+${customCount} tự nhập)` : ''} •{' '}
@@ -237,7 +237,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </span>
             </div>
             <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
-              Đã mở {rewards.unlockedBadgeCount}/{rewards.badges.length} huy hiệu • Đủ 100 XP mở Bí kíp bẫy đề NEU, 400 XP hoặc 8.5+ nhận Chứng nhận LLNL1107.
+              Đã mở {rewards.unlockedBadgeCount}/{rewards.badges.length} huy hiệu • Đủ 100 XP mở Bí kíp bẫy đề NEU, 400 XP hoặc 8.5+ nhận Chứng nhận ôn luyện.
             </p>
           </div>
         </div>

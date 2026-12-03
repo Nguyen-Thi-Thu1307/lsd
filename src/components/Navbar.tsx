@@ -64,9 +64,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="font-serif-heading truncate whitespace-nowrap text-sm font-bold tracking-tight text-stone-900 dark:text-stone-100 sm:text-lg">
                 NEU • Lịch Sử Đảng
               </span>
-              <span className="hidden whitespace-nowrap rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-800 dark:bg-red-950/70 dark:text-red-300 2xl:inline-block">
-                LLNL1107
-              </span>
             </div>
             <p className="hidden whitespace-nowrap text-xs text-stone-500 dark:text-stone-400 2xl:block">
               Cổng ôn thi cuối kỳ — Đại học Kinh tế Quốc dân

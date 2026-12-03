@@ -789,7 +789,7 @@ export function App() {
 
       <footer className="mt-12 border-t border-stone-200/80 py-6 text-center text-xs text-stone-500 dark:border-stone-800 dark:text-stone-400 print:hidden">
         <div className="mx-auto max-w-7xl px-4">
-          NEU • Ôn thi Lịch sử Đảng Cộng sản Việt Nam (LLNL1107) — Dữ liệu tiến độ, nhóm chat và thống kê được lưu cục bộ & đồng bộ giữa các tab trình duyệt.
+          NEU - Ôn thi Lịch sử Đảng Cộng sản Việt Nam
         </div>
       </footer>
     </div>

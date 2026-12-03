@@ -1,6 +1,6 @@
-# NEU • Lịch Sử Đảng CSVN — Website Luyện Thi Cuối Kỳ (LLNL1107)
+# NEU • Lịch Sử Đảng CSVN — Website Luyện Thi Cuối Kỳ
 
-Website ôn tập và thi thử cuối kỳ môn **Lịch sử Đảng Cộng sản Việt Nam (học phần LLNL1107)** dành cho sinh viên **Đại học Kinh tế Quốc dân (NEU)**.
+Website ôn tập và thi thử cuối kỳ môn **Lịch sử Đảng Cộng sản Việt Nam** dành cho sinh viên **Đại học Kinh tế Quốc dân (NEU)**.
 
 ## Tính năng chính
 

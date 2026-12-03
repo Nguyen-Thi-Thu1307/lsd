@@ -1,7 +1,7 @@
 # AGENT.md — Project Guide for AI Coding Agents
 
 ## 1. Project Identity & Purpose
-- **App**: NEU Lịch Sử Đảng CSVN (`LLNL1107`) final exam prep web application for National Economics University (NEU) students.
+- **App**: NEU Lịch Sử Đảng CSVN final exam prep web application for National Economics University (NEU) students.
 - **Language**: Vietnamese UI, historical content based on the Vietnamese Ministry of Education & Training curriculum (including **Đại hội XIV — 01/2026**).
 - **Architecture**: Pure client-side SPA built with **React 19**, **TypeScript** (`strict: true`), **Vite 6**, **Tailwind CSS v4** (`@tailwindcss/vite`), and **Lucide React**.
 - **Persistence**: Browser `localStorage` for user progress, custom imported questions, exam history, theme, profile, and community data, plus `BroadcastChannel` (`neu_lsd_community_sync_v1`) for real-time cross-tab synchronization.

@@ -317,7 +317,7 @@ export const RewardsView: React.FC<RewardsViewProps> = ({
                 <Award className="h-4 w-4 text-red-700 dark:text-red-400" />
               </div>
               <h4 className="text-base font-bold text-stone-900 dark:text-white">
-                Chứng nhận Hoàn thành Ôn luyện LLNL1107
+                Chứng nhận Hoàn thành Ôn luyện Lịch sử Đảng CSVN
               </h4>
               <p className="text-xs leading-relaxed text-stone-600 dark:text-stone-400">
                 Chứng nhận cá nhân hóa theo tên sinh viên, khóa học, cấp bậc và điểm thi cao nhất (có thể in hoặc lưu PDF).
@@ -382,7 +382,7 @@ export const RewardsView: React.FC<RewardsViewProps> = ({
                 CHỨNG NHẬN HOÀN THÀNH ÔN LUYỆN
               </h4>
               <p className="text-xs text-stone-500">
-                Học phần: Lịch sử Đảng Cộng sản Việt Nam (LLNL1107)
+                Học phần: Lịch sử Đảng Cộng sản Việt Nam
               </p>
               <div className="py-2">
                 <div className="text-xl font-extrabold text-red-800 dark:text-red-300">
