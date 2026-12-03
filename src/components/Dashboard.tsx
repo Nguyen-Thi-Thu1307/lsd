@@ -159,63 +159,93 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
       {/* KPI Row */}
       <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-stone-900">
-          <div className="flex items-center justify-between text-xs font-medium text-stone-500 dark:text-stone-400">
-            <span>Đã luyện tập</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+        <div className="rounded-xl border border-emerald-200 border-t-4 border-t-emerald-600 bg-emerald-50/45 p-4 shadow-xs transition-shadow hover:shadow-sm dark:border-emerald-900/60 dark:border-t-emerald-500 dark:bg-emerald-950/20 sm:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+              Đã luyện tập
+            </span>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-2xs">
+              <CheckCircle2 className="h-4 w-4" />
+            </span>
           </div>
-          <div className="mt-2 text-2xl font-bold text-stone-900 dark:text-white">
+          <div className="mt-2.5 text-3xl font-extrabold tracking-tight text-emerald-950 dark:text-white">
             {totalAnswered}
-            <span className="text-sm font-normal text-stone-400">
+            <span className="text-base font-semibold text-emerald-700/70 dark:text-emerald-300/70">
               /{questions.length}
             </span>
           </div>
-          <div className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          <div className="mt-1 text-xs font-medium text-emerald-800/80 dark:text-emerald-300/80">
             câu hỏi trong ngân hàng
           </div>
         </div>
 
-        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-stone-900">
-          <div className="flex items-center justify-between text-xs font-medium text-stone-500 dark:text-stone-400">
-            <span>Tỉ lệ chính xác</span>
-            <Flame className="h-4 w-4 text-orange-500" />
+        <div className="rounded-xl border border-blue-200 border-t-4 border-t-blue-600 bg-blue-50/45 p-4 shadow-xs transition-shadow hover:shadow-sm dark:border-blue-900/60 dark:border-t-blue-500 dark:bg-blue-950/20 sm:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-800 dark:text-blue-300">
+              Tỉ lệ chính xác
+            </span>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white shadow-2xs">
+              <Flame className="h-4 w-4" />
+            </span>
           </div>
-          <div className="mt-2 text-2xl font-bold text-stone-900 dark:text-white">
+          <div className="mt-2.5 text-3xl font-extrabold tracking-tight text-blue-950 dark:text-white">
             {accuracy}%
           </div>
-          <div className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          <div className="mt-1 text-xs font-medium text-blue-800/80 dark:text-blue-300/80">
             {totalCorrect} câu trả lời đúng
           </div>
         </div>
 
-        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-stone-900">
-          <div className="flex items-center justify-between text-xs font-medium text-stone-500 dark:text-stone-400">
-            <span>Sổ tay câu sai</span>
-            <AlertCircle className="h-4 w-4 text-red-600" />
+        <button
+          type="button"
+          onClick={() =>
+            progress.mistakeIds.length > 0
+              ? onOpenChapterPractice('chuong-1', 'mistakes')
+              : onNavigate('practice')
+          }
+          className="rounded-xl border border-red-200 border-t-4 border-t-red-600 bg-red-50/45 p-4 text-left shadow-xs transition-shadow hover:shadow-sm dark:border-red-900/60 dark:border-t-red-500 dark:bg-red-950/20 sm:p-5"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-red-800 dark:text-red-300">
+              Sổ tay câu sai
+            </span>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-600 text-white shadow-2xs">
+              <AlertCircle className="h-4 w-4" />
+            </span>
           </div>
-          <div className="mt-2 text-2xl font-bold text-stone-900 dark:text-white">
+          <div className="mt-2.5 text-3xl font-extrabold tracking-tight text-red-950 dark:text-white">
             {progress.mistakeIds.length}
           </div>
-          <div className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          <div className="mt-1 text-xs font-medium text-red-800/80 dark:text-red-300/80">
             câu cần ôn tập lại
           </div>
-        </div>
+        </button>
 
-        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-stone-900">
-          <div className="flex items-center justify-between text-xs font-medium text-stone-500 dark:text-stone-400">
-            <span>Điểm thi cao nhất</span>
-            <Award className="h-4 w-4 text-amber-500" />
+        <button
+          type="button"
+          onClick={() => onNavigate('history')}
+          className="rounded-xl border border-amber-300 border-t-4 border-t-amber-500 bg-amber-50/55 p-4 text-left shadow-xs transition-shadow hover:shadow-sm dark:border-amber-900/60 dark:border-t-amber-400 dark:bg-amber-950/20 sm:p-5"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
+              Điểm thi cao nhất
+            </span>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500 text-stone-950 shadow-2xs">
+              <Award className="h-4 w-4" />
+            </span>
           </div>
-          <div className="mt-2 text-2xl font-bold text-stone-900 dark:text-white">
+          <div className="mt-2.5 text-3xl font-extrabold tracking-tight text-amber-950 dark:text-white">
             {bestScore}
             {bestScore !== '—' && (
-              <span className="text-sm font-normal text-stone-400">/10</span>
+              <span className="text-base font-semibold text-amber-800/70 dark:text-amber-300/70">
+                /10
+              </span>
             )}
           </div>
-          <div className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          <div className="mt-1 text-xs font-medium text-amber-900/80 dark:text-amber-300/80">
             {history.length} lượt thi đã lưu
           </div>
-        </div>
+        </button>
       </section>
 
       {/* Diligent Learner Rewards Bar */}
