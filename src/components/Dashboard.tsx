@@ -104,22 +104,22 @@ export const Dashboard: React.FC<DashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Academic Portal Header */}
-      <section className="rounded-xl border border-stone-200 border-t-4 border-t-red-800 bg-white p-6 shadow-xs dark:border-stone-800 dark:border-t-red-700 dark:bg-stone-900 sm:p-7">
+      <section className="rounded-xl border border-[#731418] border-t-4 border-t-amber-400 bg-[#8B1A1E] p-6 text-white shadow-sm dark:border-[#631114] dark:border-t-amber-400 dark:bg-[#7A1519] sm:p-7">
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-red-100/85">
             <span>Đại học Kinh tế Quốc dân (NEU) • Lịch sử Đảng CSVN</span>
-            <span className="text-red-800 dark:text-red-400">
+            <span className="text-amber-300">
               {questions.length} câu hỏi
               {customCount > 0 ? ` (+${customCount} tự nhập)` : ''} •{' '}
               {progress.masteredFlashcardIds.length}/{flashcardTotal} Flashcard
             </span>
           </div>
 
-          <h1 className="font-serif-heading text-xl font-bold tracking-tight text-stone-900 dark:text-white sm:text-2xl lg:whitespace-nowrap lg:text-[26px] xl:text-[29px]">
+          <h1 className="font-serif-heading text-xl font-bold tracking-tight text-white sm:text-2xl lg:whitespace-nowrap lg:text-[26px] xl:text-[29px]">
             Chinh phục điểm A+ Lịch sử Đảng Cộng sản Việt Nam
           </h1>
 
-          <p className="max-w-4xl text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+          <p className="max-w-4xl text-sm leading-relaxed text-red-100">
             Ôn tập theo chương kèm giải thích giáo trình, thi thử bấm giờ chuẩn đề thi máy 60 câu / 50 phút, tra cứu bảng Đại hội I–XIV và trao đổi cùng sinh viên NEU.
           </p>
 
@@ -127,7 +127,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={onStartQuickExam}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-red-800 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-red-900 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-bold text-stone-950 transition-colors hover:bg-amber-300 sm:w-auto"
             >
               <Clock className="h-4 w-4" />
               <span>Thi thử chuẩn NEU (60 câu • 50p)</span>
@@ -137,9 +137,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('flashcards')}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-stone-300 bg-stone-50 px-4 py-2.5 text-sm font-semibold text-stone-800 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 sm:w-auto"
             >
-              <Layers className="h-4 w-4 text-red-700 dark:text-red-400" />
+              <Layers className="h-4 w-4 text-amber-300" />
               <span>Bảng Đại hội I–XIV & Flashcard</span>
             </button>
 
@@ -147,7 +147,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenChapterPractice('chuong-1', 'mistakes')}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-900 transition-colors hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-amber-300/40 bg-black/20 px-4 py-2.5 text-sm font-semibold text-amber-200 transition-colors hover:bg-black/30 sm:w-auto"
               >
                 <AlertCircle className="h-4 w-4" />
                 <span>Ôn lại {progress.mistakeIds.length} câu đã sai</span>
