@@ -416,7 +416,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
               Danh sách câu hỏi
             </h4>
-            <div className="mt-3 grid max-h-60 grid-cols-6 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-10 lg:max-h-[460px] lg:grid-cols-5">
+            <div className="mt-2 grid max-h-60 grid-cols-6 gap-2 overflow-y-auto p-1.5 sm:grid-cols-10 lg:max-h-[460px] lg:grid-cols-5">
               {filteredQuestions.map((q, idx) => {
                 const ans = selectedByQuestion[q.id];
                 const isCurrent = idx === safeIdx;
