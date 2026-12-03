@@ -197,6 +197,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
   >('all');
   const [newPinDraft, setNewPinDraft] = useState('');
   const [pinSavedMsg, setPinSavedMsg] = useState('');
+  const [hoveredDayKey, setHoveredDayKey] = useState<string | null>(null);
 
   const activeEvents = useMemo(() => {
     if (!demoMode) return analytics.events;
@@ -665,25 +666,86 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 </div>
               </div>
 
-              <div className="mt-6 flex h-52 items-end justify-between gap-2 border-b border-stone-100 pb-2 dark:border-stone-800">
-                {metrics.days.map((d) => {
+              <div className="mt-8 flex h-56 items-end justify-between gap-1.5 border-b border-stone-100 pb-2 dark:border-stone-800 sm:gap-2">
+                {metrics.days.map((d, idx) => {
                   const vHeight = Math.round((d.visits / maxChartVal) * 100);
                   const eHeight = Math.round((d.exams / maxChartVal) * 100);
+                  const isHovered = hoveredDayKey === d.key;
+                  const tooltipAlign =
+                    idx === 0
+                      ? 'left-0'
+                      : idx === metrics.days.length - 1
+                        ? 'right-0'
+                        : 'left-1/2 -translate-x-1/2';
+
                   return (
                     <div
                       key={d.key}
-                      className="flex flex-1 flex-col items-center gap-2"
+                      onMouseEnter={() => setHoveredDayKey(d.key)}
+                      onMouseLeave={() => setHoveredDayKey(null)}
+                      onClick={() =>
+                        setHoveredDayKey((cur) => (cur === d.key ? null : d.key))
+                      }
+                      className={`relative flex flex-1 cursor-pointer flex-col items-center gap-2 rounded-xl px-1 py-1.5 transition-colors ${
+                        isHovered
+                          ? 'bg-stone-100/90 dark:bg-stone-800/70'
+                          : 'hover:bg-stone-50 dark:hover:bg-stone-800/40'
+                      }`}
                     >
+                      {isHovered && (
+                        <div
+                          role="tooltip"
+                          className={`pointer-events-none absolute -top-20 z-20 w-36 rounded-xl border border-stone-200 bg-stone-900 p-2.5 text-[11px] text-white shadow-lg dark:border-stone-700 dark:bg-stone-950 ${tooltipAlign}`}
+                        >
+                          <div className="mb-1 border-b border-white/15 pb-1 font-bold text-amber-300">
+                            Ngày {d.label}
+                          </div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 text-stone-200">
+                              <span className="h-2 w-2 rounded-full bg-blue-400" />
+                              Truy cập
+                            </span>
+                            <strong className="font-bold text-white">
+                              {d.visits}
+                            </strong>
+                          </div>
+                          <div className="mt-0.5 flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 text-stone-200">
+                              <span className="h-2 w-2 rounded-full bg-red-400" />
+                              Lượt thi
+                            </span>
+                            <strong className="font-bold text-white">
+                              {d.exams}
+                            </strong>
+                          </div>
+                          <div className="mt-0.5 flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 text-stone-200">
+                              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                              Câu ôn tập
+                            </span>
+                            <strong className="font-bold text-white">
+                              {d.practice}
+                            </strong>
+                          </div>
+                        </div>
+                      )}
+
                       <div className="flex h-40 w-full items-end justify-center gap-1.5">
                         <div
-                          title={`${d.label}: ${d.visits} lượt truy cập`}
                           style={{ height: `${Math.max(4, vHeight)}%` }}
-                          className="w-3.5 rounded-t-md bg-blue-600 transition-all sm:w-5"
+                          className={`w-3.5 rounded-t-md transition-all sm:w-5 ${
+                            isHovered
+                              ? 'bg-blue-500 ring-2 ring-blue-300/60'
+                              : 'bg-blue-600'
+                          }`}
                         />
                         <div
-                          title={`${d.label}: ${d.exams} lượt thi`}
                           style={{ height: `${Math.max(4, eHeight)}%` }}
-                          className="w-3.5 rounded-t-md bg-red-600 transition-all sm:w-5"
+                          className={`w-3.5 rounded-t-md transition-all sm:w-5 ${
+                            isHovered
+                              ? 'bg-red-500 ring-2 ring-red-300/60'
+                              : 'bg-red-600'
+                          }`}
                         />
                       </div>
                       <div className="text-center">
