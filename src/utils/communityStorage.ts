@@ -44,13 +44,13 @@ export function loadCommunityState(): CommunityState {
     const parsed = JSON.parse(raw) as Partial<CommunityState>;
     return {
       messages: Array.isArray(parsed.messages)
-        ? parsed.messages
+        ? parsed.messages.filter((m) => !m.id.startsWith('msg-seed-'))
         : INITIAL_COMMUNITY_STATE.messages,
       reports: Array.isArray(parsed.reports)
-        ? parsed.reports
+        ? parsed.reports.filter((r) => !r.id.startsWith('rep-seed-'))
         : INITIAL_COMMUNITY_STATE.reports,
       comments: Array.isArray(parsed.comments)
-        ? parsed.comments
+        ? parsed.comments.filter((c) => !c.id.startsWith('cmt-seed-'))
         : INITIAL_COMMUNITY_STATE.comments,
       reviews: Array.isArray(parsed.reviews)
         ? parsed.reviews.filter((r) => !r.id.startsWith('rev-seed-'))
