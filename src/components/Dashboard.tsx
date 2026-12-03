@@ -119,7 +119,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             Chinh phục điểm A+ Lịch sử Đảng Cộng sản Việt Nam
           </h1>
 
-          <p className="max-w-4xl text-sm leading-relaxed text-red-100">
+          <p className="text-sm leading-relaxed text-red-100 lg:whitespace-nowrap lg:text-[11.5px] xl:text-[13.5px]">
             Ôn tập theo chương kèm giải thích giáo trình, thi thử bấm giờ chuẩn đề thi máy 60 câu / 50 phút, tra cứu bảng Đại hội I–XIV và trao đổi cùng sinh viên NEU.
           </p>
 
