@@ -53,7 +53,7 @@ export function loadCommunityState(): CommunityState {
         ? parsed.comments
         : INITIAL_COMMUNITY_STATE.comments,
       reviews: Array.isArray(parsed.reviews)
-        ? parsed.reviews
+        ? parsed.reviews.filter((r) => !r.id.startsWith('rev-seed-'))
         : INITIAL_COMMUNITY_STATE.reviews,
       helpfulQuestionIds: Array.isArray(parsed.helpfulQuestionIds)
         ? parsed.helpfulQuestionIds

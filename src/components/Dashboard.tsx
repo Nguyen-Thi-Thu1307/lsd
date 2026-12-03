@@ -99,7 +99,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           community.reviews.reduce((sum, r) => sum + r.rating, 0) /
           community.reviews.length
         ).toFixed(1)
-      : '5.0';
+      : null;
 
   return (
     <div className="space-y-6">
@@ -398,7 +398,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/60 dark:text-amber-200">
               <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
-              {avgRating} / 5 ({community.reviews.length} đánh giá)
+              {avgRating !== null
+                ? `${avgRating} / 5 (${community.reviews.length} đánh giá)`
+                : 'Chưa có đánh giá'}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-semibold text-stone-700 dark:bg-stone-800 dark:text-stone-300">
               <MessageSquare className="h-3.5 w-3.5" />

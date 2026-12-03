@@ -324,7 +324,11 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
         >
           <Star className="h-4 w-4" />
           <span>
-            Đánh giá sao ({ratingStats.avg}★ • {ratingStats.total})
+            Đánh giá sao (
+            {ratingStats.total > 0
+              ? `${ratingStats.avg}★ • ${ratingStats.total}`
+              : '0'}
+            )
           </span>
         </button>
 
@@ -621,7 +625,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
               <div className="flex items-center gap-4">
                 <div className="text-center">
                   <div className="text-4xl font-extrabold text-stone-900 dark:text-white">
-                    {ratingStats.avg}
+                    {ratingStats.total > 0 ? ratingStats.avg : '—'}
                   </div>
                   <div className="mt-1">
                     <StarRating value={ratingStats.avg} size="sm" />
@@ -794,7 +798,18 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
             </div>
 
             <div className="space-y-3">
-              {filteredReviews.map((rev) => {
+              {filteredReviews.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center dark:border-stone-700 dark:bg-stone-900">
+                  <Star className="mx-auto h-8 w-8 text-stone-300 dark:text-stone-600" />
+                  <p className="mt-2 text-sm font-bold text-stone-800 dark:text-stone-200">
+                    Chưa có đánh giá nào
+                  </p>
+                  <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+                    Đánh giá từ người dùng thực tế sẽ cập nhật tại đây. Hãy gửi đánh giá đầu tiên của bạn ở khung bên cạnh!
+                  </p>
+                </div>
+              ) : (
+                filteredReviews.map((rev) => {
                 const isHelpful = rev.helpfulIds.includes(profile.id);
                 return (
                   <div
@@ -858,7 +873,8 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
                     </div>
                   </div>
                 );
-              })}
+              })
+              )}
             </div>
           </div>
         </div>
