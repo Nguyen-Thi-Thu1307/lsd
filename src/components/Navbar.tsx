@@ -9,7 +9,6 @@ import {
   LayoutDashboard,
   MessageSquare,
   Moon,
-  ShieldCheck,
   Sun,
   Trophy,
 } from 'lucide-react';
@@ -20,7 +19,6 @@ interface NavbarProps {
   onSelectTab: (tab: TabId) => void;
   mistakeCount: number;
   totalQuestions: number;
-  pendingReports: number;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   examInProgress: boolean;
@@ -46,7 +44,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onSelectTab,
   mistakeCount,
   totalQuestions,
-  pendingReports,
   theme,
   onToggleTheme,
   examInProgress,
@@ -137,25 +134,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <Trophy className="h-4 w-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onSelectTab('admin')}
-            title="Trang Admin & Thống kê truy cập"
-            className={`relative inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 text-xs font-bold transition-colors ${
-              activeTab === 'admin'
-                ? 'border-stone-900 bg-stone-900 text-white dark:border-stone-100 dark:bg-stone-100 dark:text-stone-900'
-                : 'border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800'
-            }`}
-          >
-            <ShieldCheck className="h-4 w-4 text-red-600 dark:text-red-400" />
-            <span className="hidden sm:inline">Admin</span>
-            {pendingReports > 0 && (
-              <span className="rounded-full bg-amber-400 px-1.5 py-0.2 text-[10px] font-extrabold text-stone-950">
-                {pendingReports}
-              </span>
-            )}
           </button>
 
           <button

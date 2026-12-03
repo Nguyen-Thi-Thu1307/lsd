@@ -33,7 +33,7 @@
   - `CommunityView.tsx` — Multi-channel study group chat (with question attachment & reactions), 5-star review system with histogram, and Question Feedback Center.
   - `QuestionFeedbackPanel.tsx` & `StarRating.tsx` — Reusable per-question discussion/report panel and star rating widget.
   - `HistoryView.tsx` — Saved exam attempts list and detailed answer inspection.
-  - `AdminView.tsx` — Admin analytics dashboard (visits, sessions, exam start/complete funnel, 7-day trend chart, academic chapter/missed-question stats, moderation queue, live activity log, optional PIN lock, demo preview toggle, and JSON report export).
+  - `AdminView.tsx` — Admin analytics dashboard accessed via dedicated private route `#/admin` or `?admin=1` (hidden from public student Navbar; includes visits, sessions, exam start/complete funnel, 7-day trend chart, academic chapter/missed-question stats, moderation queue, live activity log, optional PIN lock, demo preview toggle, and JSON report export).
 - `src/utils/`:
   - `analytics.ts` — Session/device/referrer detection and `BroadcastChannel` (`neu_lsd_analytics_sync_v1`) telemetry store.
   - `storage.ts` — Versioned `localStorage` helpers (`neu_lsd_*_v1`).

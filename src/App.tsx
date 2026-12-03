@@ -57,8 +57,22 @@ function appendToday(dates: string[]): string[] {
   return dates.includes(today) ? dates : [...dates, today];
 }
 
+function isAdminRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  const hash = window.location.hash.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  return (
+    hash === '#/admin' ||
+    hash === '#admin' ||
+    params.get('admin') === '1' ||
+    params.get('admin') === 'true'
+  );
+}
+
 export function App() {
-  const [activeTab, setActiveTab] = useState<TabId>('dashboard');
+  const [activeTab, setActiveTab] = useState<TabId>(() =>
+    isAdminRoute() ? 'admin' : 'dashboard'
+  );
   const [theme, setTheme] = useState<'light' | 'dark'>(() => loadTheme());
   const [customQuestions, setCustomQuestions] = useState<Question[]>(() =>
     loadCustomQuestions()
@@ -125,6 +139,19 @@ export function App() {
     [profile.name]
   );
 
+  // Sync Admin route via URL hash (#/admin)
+  useEffect(() => {
+    const onHashChange = () => {
+      if (isAdminRoute()) {
+        setActiveTab('admin');
+      } else {
+        setActiveTab((prev) => (prev === 'admin' ? 'dashboard' : prev));
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
   // Record visit once per session mount
   useEffect(() => {
     if (visitRecordedRef.current) return;
@@ -132,7 +159,9 @@ export function App() {
     if (sessionRef.current.isNewVisit || analytics.events.length === 0) {
       trackEvent('visit', 'Truy cập website luyện thi NEU');
     }
-    trackEvent('tab_view', 'Mở trang Tổng quan', { tab: 'dashboard' });
+    if (!isAdminRoute()) {
+      trackEvent('tab_view', 'Mở trang Tổng quan', { tab: 'dashboard' });
+    }
   }, [trackEvent, analytics.events.length]);
 
   useEffect(() => {
@@ -209,6 +238,19 @@ export function App() {
   const handleSelectTab = useCallback(
     (tab: TabId) => {
       setActiveTab(tab);
+      if (tab === 'admin') {
+        if (window.location.hash !== '#/admin') {
+          window.location.hash = '#/admin';
+        }
+        return;
+      }
+      if (window.location.hash) {
+        window.history.replaceState(
+          null,
+          '',
+          window.location.pathname + window.location.search
+        );
+      }
       trackEvent('tab_view', `Chuyển sang mục ${tab}`, { tab });
     },
     [trackEvent]
@@ -587,11 +629,6 @@ export function App() {
     setChallengeStartSignal((s) => s + 1);
   };
 
-  const pendingReportsCount = useMemo(
-    () => community.reports.filter((r) => r.status === 'pending').length,
-    [community.reports]
-  );
-
   return (
     <div className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors dark:bg-stone-950 dark:text-stone-100">
       <Navbar
@@ -599,7 +636,6 @@ export function App() {
         onSelectTab={handleSelectTab}
         mistakeCount={progress.mistakeIds.length}
         totalQuestions={allQuestions.length}
-        pendingReports={pendingReportsCount}
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
         examInProgress={examInProgress}
@@ -746,6 +782,7 @@ export function App() {
             onDeleteReport={handleDeleteReport}
             onDeleteMessage={handleDeleteMessage}
             onDeleteReview={handleDeleteReview}
+            onExitAdmin={() => handleSelectTab('dashboard')}
           />
         )}
       </main>

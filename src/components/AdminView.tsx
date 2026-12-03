@@ -2,10 +2,12 @@ import React, { useMemo, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
+  ArrowLeft,
   Award,
   BarChart3,
   BookOpen,
   CheckCircle2,
+  Copy,
   Download,
   Eye,
   KeyRound,
@@ -48,6 +50,7 @@ interface AdminViewProps {
   onDeleteReport: (reportId: string) => void;
   onDeleteMessage: (messageId: string) => void;
   onDeleteReview: (reviewId: string) => void;
+  onExitAdmin: () => void;
 }
 
 const TAB_LABELS: Record<TabId, string> = {
@@ -178,10 +181,12 @@ export const AdminView: React.FC<AdminViewProps> = ({
   onDeleteReport,
   onDeleteMessage,
   onDeleteReview,
+  onExitAdmin,
 }) => {
   const [unlocked, setUnlocked] = useState(() => !analytics.adminPin);
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
+  const [copiedUrl, setCopiedUrl] = useState(false);
 
   const [subTab, setSubTab] = useState<
     'overview' | 'academic' | 'moderation' | 'logs'
@@ -446,6 +451,14 @@ export const AdminView: React.FC<AdminViewProps> = ({
           >
             Mở khóa Admin
           </button>
+          <button
+            type="button"
+            onClick={onExitAdmin}
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-stone-200 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Quay lại trang Sinh viên</span>
+          </button>
         </form>
       </div>
     );
@@ -487,6 +500,29 @@ export const AdminView: React.FC<AdminViewProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={onExitAdmin}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Trang Sinh viên</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              const adminUrl = `${window.location.origin}${window.location.pathname}#/admin`;
+              navigator.clipboard?.writeText(adminUrl);
+              setCopiedUrl(true);
+              setTimeout(() => setCopiedUrl(false), 2000);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
+          >
+            <Copy className="h-3.5 w-3.5" />
+            <span>{copiedUrl ? 'Đã chép link Admin!' : 'Chép link #/admin'}</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setDemoMode((v) => !v)}

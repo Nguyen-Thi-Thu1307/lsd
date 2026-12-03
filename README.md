@@ -26,8 +26,9 @@ Website ôn tập và thi thử cuối kỳ môn **Lịch sử Đảng Cộng s�
   - **Nhóm chat 5 kênh** theo chuyên đề (`#chung-on-thi`, `#chuong-1`, `#chuong-2`, `#chuong-3`, `#chia-se-tai-lieu`), hỗ trợ trả lời trích dẫn, thả reaction và đính kèm câu hỏi từ ngân hàng đề.
   - **Đánh giá sao (1–5 ★)** kèm biểu đồ phân bố đánh giá và nhận xét sau mỗi bài thi.
   - Dữ liệu cá nhân và cộng đồng được lưu qua `localStorage` và đồng bộ tức thời giữa các tab trình duyệt bằng `BroadcastChannel`.
-- **Trang Admin & Thống kê tiếp cận (`AdminView`)**
-  - Theo dõi lượt truy cập, số phiên học, số lượt mở đề & hoàn thành bài thi, điểm trung bình, lượt ôn câu hỏi, phễu chuyển đổi người dùng, xu hướng 7 ngày, thiết bị/nguồn truy cập, phân tích học thuật theo chương, hàng đợi kiểm duyệt, nhật ký hoạt động, xuất báo cáo JSON và khóa mã PIN.
+- **Trang Admin & Thống kê tiếp cận (`AdminView`, truy cập riêng qua `#/admin`)**
+  - Ẩn hoàn toàn khỏi thanh điều hướng công khai của người dùng; quản trị viên truy cập trực tiếp qua đường dẫn riêng **`#/admin`** (hoặc `?admin=1`) và có thể cài đặt thêm **mã PIN bảo vệ**.
+  - Theo dõi lượt truy cập, số phiên học, số lượt mở đề & hoàn thành bài thi, điểm trung bình, lượt ôn câu hỏi, phễu chuyển đổi người dùng, xu hướng 7 ngày, thiết bị/nguồn truy cập, phân tích học thuật theo chương, hàng đợi kiểm duyệt, nhật ký hoạt động và xuất báo cáo JSON.
 
 ## Công nghệ sử dụng
 
