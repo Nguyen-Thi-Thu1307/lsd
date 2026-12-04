@@ -152,17 +152,15 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // Record visit once per session mount
+  // Record visit once per page load on the student portal (skip #/admin loads)
   useEffect(() => {
     if (visitRecordedRef.current) return;
     visitRecordedRef.current = true;
-    if (sessionRef.current.isNewVisit || analytics.events.length === 0) {
-      trackEvent('visit', 'Truy cập website luyện thi NEU');
-    }
     if (!isAdminRoute()) {
+      trackEvent('visit', 'Truy cập website luyện thi NEU');
       trackEvent('tab_view', 'Mở trang Tổng quan', { tab: 'dashboard' });
     }
-  }, [trackEvent, analytics.events.length]);
+  }, [trackEvent]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });

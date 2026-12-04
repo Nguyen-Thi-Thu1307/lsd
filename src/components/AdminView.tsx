@@ -78,6 +78,14 @@ const EVENT_LABELS: Record<AnalyticsEventType, string> = {
   report_submit: 'Báo lỗi câu hỏi',
 };
 
+function toLocalDateKey(input: string | Date): string {
+  const d = typeof input === 'string' ? new Date(input) : input;
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 function buildDemoEvents(): AnalyticsEvent[] {
   const now = Date.now();
   const demo: AnalyticsEvent[] = [];
@@ -258,7 +266,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
       refCounts[r] = (refCounts[r] ?? 0) + 1;
     });
 
-    // 7-day trend
+    // 7-day trend (using local timezone dates so 00:00–06:59 UTC+7 maps to today)
     const days: {
       key: string;
       label: string;
@@ -268,9 +276,11 @@ export const AdminView: React.FC<AdminViewProps> = ({
     }[] = [];
     for (let d = 6; d >= 0; d--) {
       const date = new Date(Date.now() - d * 86400 * 1000);
-      const key = date.toISOString().slice(0, 10);
+      const key = toLocalDateKey(date);
       const label = `${date.getDate()}/${date.getMonth() + 1}`;
-      const dayEvts = activeEvents.filter((e) => e.timestamp.startsWith(key));
+      const dayEvts = activeEvents.filter(
+        (e) => toLocalDateKey(e.timestamp) === key
+      );
       days.push({
         key,
         label,
@@ -496,7 +506,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
             Bảng điều khiển & Thống kê tiếp cận người dùng
           </h2>
           <p className="text-xs text-stone-500 dark:text-stone-400">
-            Theo dõi lượt truy cập, số lượt làm đề 60 câu, tỉ lệ hoàn thành, hành vi học tập và kiểm duyệt cộng đồng.
+            Theo dõi lượt truy cập, số lượt làm đề 60 câu, tỉ lệ hoàn thành và kiểm duyệt. Lưu ý: web chạy tĩnh trên GitHub Pages nên số liệu ghi nhận trên trình duyệt hiện tại (đồng bộ đa tab); để gom số liệu từ nhiều máy/điện thoại khác nhau cần gắn thêm backend hoặc Google Analytics.
           </p>
         </div>
 
