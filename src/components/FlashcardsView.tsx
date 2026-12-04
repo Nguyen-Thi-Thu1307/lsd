@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
   ChevronLeft,
@@ -9,12 +9,17 @@ import {
   RotateCw,
   Search,
   Table2,
+  Volume2,
+  VolumeX,
   Zap,
 } from 'lucide-react';
 import { CONGRESS_SUMMARIES, FLASHCARDS } from '../data/flashcards';
 import { CHAPTERS, CHAPTER_MAP } from '../data/chapters';
 import { QUICK_FACTS } from '../data/quickFacts';
 import { ChapterId, FlashcardCategory } from '../types';
+import { playCardFlipSound } from '../utils/sound';
+
+const SOUND_PREF_KEY = 'neu_lsd_flashcard_sound';
 
 interface FlashcardsViewProps {
   masteredIds: string[];
@@ -38,6 +43,26 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   const [hideMastered, setHideMastered] = useState(false);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
+    try {
+      const saved = window.localStorage.getItem(SOUND_PREF_KEY);
+      return saved === null ? true : saved === 'true';
+    } catch {
+      return true;
+    }
+  });
+
+  const toggleSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SOUND_PREF_KEY, String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   // Quick 200 state
   const [qfChapter, setQfChapter] = useState<ChapterId | 'all'>('all');
@@ -72,12 +97,20 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   const safeIdx = Math.min(index, Math.max(0, filteredCards.length - 1));
   const card = filteredCards[safeIdx];
 
+  const toggleFlip = useCallback(() => {
+    const nextFlipped = !flipped;
+    setFlipped(nextFlipped);
+    if (soundEnabled) {
+      playCardFlipSound(nextFlipped);
+    }
+  }, [flipped, soundEnabled]);
+
   useEffect(() => {
     if (subTab !== 'cards' || !card) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.code === 'Space') {
         e.preventDefault();
-        setFlipped((f) => !f);
+        toggleFlip();
       } else if (e.key === 'ArrowRight') {
         setFlipped(false);
         setIndex((i) => Math.min(filteredCards.length - 1, i + 1));
@@ -88,7 +121,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [subTab, card, filteredCards.length]);
+  }, [subTab, card, filteredCards.length, toggleFlip]);
 
   const isMastered = card ? masteredIds.includes(card.id) : false;
 
@@ -170,19 +203,44 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               ))}
             </div>
 
-            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-stone-600 dark:text-stone-300">
-              <input
-                type="checkbox"
-                checked={hideMastered}
-                onChange={(e) => {
-                  setHideMastered(e.target.checked);
-                  setIndex(0);
-                  setFlipped(false);
-                }}
-                className="h-4 w-4 accent-red-700"
-              />
-              <span>Ẩn thẻ đã thuộc ({masteredIds.length})</span>
-            </label>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={toggleSound}
+                aria-pressed={soundEnabled}
+                title={
+                  soundEnabled
+                    ? 'Tắt âm thanh lật thẻ'
+                    : 'Bật âm thanh lật thẻ'
+                }
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  soundEnabled
+                    ? 'bg-red-50 text-red-700 ring-1 ring-red-200 hover:bg-red-100 dark:bg-red-950/50 dark:text-red-300 dark:ring-red-900/60'
+                    : 'bg-stone-100 text-stone-500 ring-1 ring-stone-200 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-400 dark:ring-stone-700'
+                }`}
+              >
+                {soundEnabled ? (
+                  <Volume2 className="h-3.5 w-3.5" />
+                ) : (
+                  <VolumeX className="h-3.5 w-3.5" />
+                )}
+                <span>{soundEnabled ? 'Âm lật thẻ: Bật' : 'Âm lật thẻ: Tắt'}</span>
+              </button>
+
+              <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-stone-600 dark:text-stone-300">
+                <input
+                  type="checkbox"
+                  checked={hideMastered}
+                  onChange={(e) => {
+                    setHideMastered(e.target.checked);
+                    setIndex(0);
+                    setFlipped(false);
+                  }}
+                  className="h-4 w-4 accent-red-700"
+                />
+                <span>Ẩn thẻ đã thuộc ({masteredIds.length})</span>
+              </label>
+            </div>
           </div>
 
           {!card ? (
@@ -200,7 +258,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               {/* 3D Flip Card */}
               <div
                 className="perspective-1000 cursor-pointer select-none"
-                onClick={() => setFlipped((f) => !f)}
+                onClick={toggleFlip}
               >
                 <div
                   className={`transform-style-3d relative min-h-[380px] w-full transition-transform duration-500 sm:min-h-[340px] ${
