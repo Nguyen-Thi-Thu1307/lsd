@@ -10,6 +10,8 @@ import {
   RotateCcw,
   Search,
   Trash2,
+  Volume2,
+  VolumeX,
   XCircle,
 } from 'lucide-react';
 import { CHAPTERS, CHAPTER_MAP } from '../data/chapters';
@@ -21,7 +23,14 @@ import {
   StudentProfile,
   UserProgress,
 } from '../types';
+import { FireworksOverlay } from './FireworksOverlay';
 import { QuestionFeedbackPanel } from './QuestionFeedbackPanel';
+import {
+  playCorrectCelebrationSound,
+  playWrongSadSound,
+} from '../utils/sound';
+
+const PRACTICE_SOUND_PREF_KEY = 'neu_lsd_practice_sound';
 
 interface PracticeViewProps {
   questions: Question[];
@@ -75,6 +84,27 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [selectedByQuestion, setSelectedByQuestion] = useState<
     Record<string, number>
   >({});
+  const [fireworksTrigger, setFireworksTrigger] = useState(0);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
+    try {
+      const saved = window.localStorage.getItem(PRACTICE_SOUND_PREF_KEY);
+      return saved === null ? true : saved === 'true';
+    } catch {
+      return true;
+    }
+  });
+
+  const toggleSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(PRACTICE_SOUND_PREF_KEY, String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const sources = useMemo(() => {
     const set = new Set<string>();
@@ -123,8 +153,17 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const handleSelectOption = (optionIdx: number) => {
     if (!currentQ) return;
     if (selectedByQuestion[currentQ.id] !== undefined) return;
+    const isCorrect = optionIdx === currentQ.correctIndex;
     setSelectedByQuestion((prev) => ({ ...prev, [currentQ.id]: optionIdx }));
-    onRecordAnswer(currentQ.id, optionIdx === currentQ.correctIndex);
+    onRecordAnswer(currentQ.id, isCorrect);
+    if (isCorrect) {
+      setFireworksTrigger((prev) => prev + 1);
+      if (soundEnabled) {
+        playCorrectCelebrationSound();
+      }
+    } else if (soundEnabled) {
+      playWrongSadSound();
+    }
   };
 
   const handleResetSession = () => {
@@ -143,6 +182,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
   return (
     <div className="space-y-6">
+      <FireworksOverlay triggerKey={fireworksTrigger} />
+
       {/* Filter Controls */}
       <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-stone-900 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -152,10 +193,32 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               Ôn tập theo Chương & Sổ tay câu sai
             </h2>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-700 dark:bg-stone-800 dark:text-stone-300">
               {filteredQuestions.length} câu phù hợp
             </span>
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-pressed={soundEnabled}
+              title={
+                soundEnabled
+                  ? 'Tắt âm thanh đúng/sai'
+                  : 'Bật âm thanh đúng/sai'
+              }
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                soundEnabled
+                  ? 'bg-red-50 text-red-700 ring-1 ring-red-200 hover:bg-red-100 dark:bg-red-950/50 dark:text-red-300 dark:ring-red-900/60'
+                  : 'border border-stone-200 text-stone-500 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-400 dark:hover:bg-stone-800'
+              }`}
+            >
+              {soundEnabled ? (
+                <Volume2 className="h-3.5 w-3.5" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" />
+              )}
+              <span>{soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt'}</span>
+            </button>
             <button
               type="button"
               onClick={handleResetSession}
@@ -357,10 +420,35 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
             {/* Instant Explanation */}
             {isAnswered && (
-              <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-900/60 dark:bg-amber-950/30">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-amber-800 dark:text-amber-300">
-                  <Info className="h-4 w-4" />
-                  <span>Giải thích chi tiết</span>
+              <div
+                className={`mt-5 rounded-xl border p-4 ${
+                  selectedOption === currentQ.correctIndex
+                    ? 'border-emerald-200 bg-emerald-50/60 dark:border-emerald-900/60 dark:bg-emerald-950/25'
+                    : 'border-amber-200 bg-amber-50/70 dark:border-amber-900/60 dark:bg-amber-950/30'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wide ${
+                      selectedOption === currentQ.correctIndex
+                        ? 'text-emerald-800 dark:text-emerald-300'
+                        : 'text-amber-800 dark:text-amber-300'
+                    }`}
+                  >
+                    <Info className="h-4 w-4" />
+                    <span>Giải thích chi tiết</span>
+                  </div>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                      selectedOption === currentQ.correctIndex
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-red-600 text-white'
+                    }`}
+                  >
+                    {selectedOption === currentQ.correctIndex
+                      ? 'Chính xác! 🎉'
+                      : 'Chưa chính xác'}
+                  </span>
                 </div>
                 <p className="mt-1.5 text-sm leading-relaxed text-stone-700 dark:text-stone-200">
                   {currentQ.explanation}
